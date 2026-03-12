@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOTEL SEASIDE</title>
+    <!-- ノーマライズcss -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.min.css">
+    <!-- グーグルフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+    <!-- フォントオーサム -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 自前の共通css -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- 自前のメインページcss -->
+    <link rel="stylesheet" href="../css/reservation.css">
+    <!-- 自前のjs -->
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+    <!-- ======================================== -->
+    <!-- ヘッダー -->
+    <!-- ======================================== -->
+    <header class="header is-scrolled">
+
+        <a href="./index.html">
+            <div class="header__logo">
+                <!-- svg ロゴ -->
+                <svg role="img" aria-label="HOTEL SEASIDEのロゴ" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 25.44 25.44">
+                    <title>HOTEL SEASIDEのロゴ</title>
+                    <g>
+                        <path
+                            d="M24.09.8H1.35c-.3,0-.55.25-.55.55v22.74c0,.3.25.55.55.55h22.72c.31,0,.57-.25.57-.57V1.35c0-.3-.25-.55-.55-.55ZM6.71,23.84l1.75-2.02c1.8-2.07,2.02-5.12.54-7.42l-.65-1.02c-2.05-3.2-1.75-7.43.75-10.3l1.29-1.49h3.19l-2.67,3.07c-1.8,2.07-2.02,5.12-.54,7.42l.65,1.02c2.05,3.2,1.75,7.43-.75,10.3l-.38.44h-3.18Z"
+                            fill="none" />
+                        <path
+                            d="M24.09,0H1.35C.6,0,0,.61,0,1.35v22.74c0,.1,0,.2.03.29.12.57.61,1.01,1.21,1.05.04,0,.07,0,.11,0h22.72c.75,0,1.37-.61,1.37-1.37V1.35c0-.74-.61-1.35-1.35-1.35ZM23.84,23.84H1.6V1.6h22.23v22.24Z"
+                            fill="currentColor" />
+                    </g>
+                    <path
+                        d="M7.7,0l-.7.8-.69.8-2.44,2.8c-1.91,2.2-2.15,5.45-.57,7.9l.65,1.02c1.96,3.05,1.67,7.09-.71,9.82l-.61.7-.7.8-.69.79c-.59-.05-1.08-.48-1.21-1.05l.77-.88.8-.92.43-.49c1.91-2.2,2.15-5.45.57-7.9l-.65-1.02c-.13-.2-.24-.39-.35-.6-.39-.73-.65-1.51-.8-2.31-.19-1-.19-2.03,0-3.03.15-.8.42-1.59.8-2.32.29-.55.64-1.07,1.06-1.56l1.52-1.75.7-.8.7-.8h2.12Z"
+                        fill="currentColor" />
+                    <path
+                        d="M11.02,13.1c2.05,3.2,1.75,7.43-.75,10.3l-.38.44h-3.18l1.75-2.02c1.8-2.07,2.02-5.12.54-7.42l-.65-1.02c-2.05-3.2-1.75-7.43.75-10.3l1.29-1.49h3.19l-2.67,3.07c-1.8,2.07-2.02,5.12-.54,7.42l.65,1.02Z"
+                        fill="var(--color-secondary)" />
+                </svg>
+                <h2 class="header__title text-heading">
+                    HOTEL SEASIDE
+                </h2>
+            </div>
+        </a>
+
+        <button class="header__btn" type="button" aria-label="メニューを開く">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="header__menu">
+            <a href="./index.html#rooms" class="menu-item text-heading">客室 <span class="menu-en">ROOMS</span></a>
+            <a href="./index.html#dinner" class="menu-item text-heading">金沢の味覚 <span class="menu-en">DINING</span></a>
+            <a href="./index.html#sightseeing" class="menu-item text-heading">見どころ <span
+                    class="menu-en">SIGHTSEEING</span></a>
+            <a href="./index.html#access" class="menu-item text-heading">アクセス <span class="menu-en">ACCESS</span></a>
+            <a href="./index.html#reservation" class="menu-item text-heading">ご宿泊予約 <span
+                    class="menu-en">RESERVATION</span></a>
+        </nav>
+    </header>
+
+    <!-- ======================================== -->
+    <!-- ドロワー -->
+    <!-- ======================================== -->
+
+    <div class="drawer" id="drawer">
+        <button class="drawer-toggle" id="drawerToggle" aria-label="メニューを開閉する">
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polyline points="15 18 9 12 15 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+
+        <nav class="resv-menu">
+            <a href="#availability">空室を検索</a>
+            <a href="#plans">プランの決定</a>
+            <a href="#resv-form">お客様情報の入力</a>
+            <a href="#resv-form__terms">利用規約への同意</a>
+            <a href="#resv-form__submit">予約を確定する</a>
+        </nav>
+    </div>
+
+
+
+
+    <main class="reservation" id="reservation">
+
+        <!-- タイトル -->
+        <h1 class="section__text text-heading">
+            ご宿泊予約<span class="text-subheading">RESERVATION</span>
+        </h1>
+
+        <!-- ======================================== -->
+        <!-- 空室検索 -->
+        <!-- ======================================== -->
+        <section class="availability" id="availability">
+            <div class="availability__inner">
+                <div class="availability__row">
+                    <span class="availability__label text-small">チェックイン</span>
+                    <input class="availability__input" type="date" value="2026-02-22">
+                </div>
+                <div class="availability__row">
+                    <span class="availability__label text-small">チェックアウト</span>
+                    <input class="availability__input" type="date" value="2026-02-23">
+                </div>
+                <div class="availability__row">
+                    <span class="availability__label text-small">部屋数</span>
+                    <select class="availability__select">
+                        <option>1部屋</option>
+                        <option>2部屋</option>
+                        <option>3部屋</option>
+                        <option>4部屋</option>
+                        <option>5部屋</option>
+                    </select>
+                </div>
+                <div class="availability__row">
+                    <span class="availability__label text-small">人数</span>
+                    <div class="availability__guests">
+                        <select class="availability__select">
+                            <option>大人1人</option>
+                            <option>大人2人</option>
+                            <option>大人3人</option>
+                            <option>大人4人</option>
+                            <option>大人5人</option>
+                        </select>
+                        <select class="availability__select">
+                            <option>子供0人</option>
+                            <option>子供1人</option>
+                            <option>子供2人</option>
+                            <option>子供3人</option>
+                            <option>子供4人</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <a href="#plans"><button class="availability__btn text-small" type="button">空室を検索</button>
+            </a>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- プラン選択 -->
+        <!-- ======================================== -->
+        <section class="plans" id="plans">
+            <div class="plan__card">
+                <div class="plan__info">
+                    <h2 class="plan__title text-subheading">スタンダード</h2>
+                    <p class="plan__text text-small">素泊まりのシンプルな宿泊プラン。<br>観光や外食を自由に楽しみたい方に。</p>
+                    <p class="plan__note text-caption">※食事なし</p>
+                </div>
+                <a href="#resv-form"><button class="plan__btn text-small" type="button">このプランで予約</button></a>
+            </div>
+            <div class="plan__card">
+                <div class="plan__info">
+                    <h2 class="plan__title text-subheading">朝食付きプラン</h2>
+                    <p class="plan__text text-small">地元食材を取り入れた和洋バイキング付き。<br>朝のひとときをゆったり過ごしたい方に。</p>
+                    <p class="plan__note text-caption">※朝食付き</p>
+                </div>
+                <a href="#resv-form"><button class="plan__btn text-small" type="button">このプランで予約</button></a>
+            </div>
+            <div class="plan__card">
+                <div class="plan__info">
+                    <h2 class="plan__title text-subheading">夕朝食付きプラン</h2>
+                    <p class="plan__text text-small">夕食と朝食が付いた、滞在を満喫できるプラン。<br>館内でゆっくり過ごしたい方に。</p>
+                    <p class="plan__note text-caption">※夕・朝食付き</p>
+                </div>
+                <a href="#resv-form"><button class="plan__btn text-small" type="button">このプランで予約</button></a>
+            </div>
+        </section>
+
+        <!-- ======================================== -->
+        <!-- 予約フォーム -->
+        <!-- ======================================== -->
+        <section class="resv-form" id="resv-form">
+            <h2 class="text-subheading">ご予約者情報</h2>
+            <div class="resv-form__inner">
+                <div class="resv-form__field">
+                    <label class="resv-form__label text-small" for="name">お名前</label>
+                    <input class="resv-form__input" type="text" id="name" name="name">
+                </div>
+                <div class="resv-form__field">
+                    <label class="resv-form__label text-small" for="kana">フリガナ</label>
+                    <input class="resv-form__input" type="text" id="kana" name="kana">
+                </div>
+                <div class="resv-form__field">
+                    <label class="resv-form__label text-small" for="email">メールアドレス</label>
+                    <input class="resv-form__input" type="email" id="email" name="email">
+                </div>
+                <div class="resv-form__field">
+                    <label class="resv-form__label text-small" for="tel">電話番号</label>
+                    <input class="resv-form__input" type="tel" id="tel" name="tel">
+                </div>
+                <div class="resv-form__field">
+                    <label class="resv-form__label text-small" for="checkin-time">チェックイン予定時刻</label>
+                    <select class="resv-form__select" id="checkin-time" name="checkin-time">
+                        <option>15:00</option>
+                        <option>16:00</option>
+                        <option>17:00</option>
+                        <option>18:00</option>
+                        <option>19:00</option>
+                        <option>20:00</option>
+                        <option>21:00</option>
+                        <option>22:00</option>
+                        <option>23:00</option>
+                        <option>24:00</option>
+                    </select>
+                </div>
+                <div class="resv-form__field">
+                    <label class="resv-form__label text-small" for="note">ご要望・備考</label>
+                    <textarea class="resv-form__textarea" id="note" name="note" rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- 利用規約 -->
+            <div class="resv-form__terms" id="resv-form__terms">
+                <div class="resv-form__title text-small">利用規約について</div>
+                <div class="resv-form__terms-box text-caption">
+                    <dl>
+                        <div>
+                            <dt>第1条（予約について）</dt>
+                            <dd>当ホテルの予約サービスは、宿泊を希望されるお客様が必要事項を入力し、当ホテルが予約を受け付けた時点で成立します。</dd>
+                        </div>
+                        <div>
+                            <dt>第2条（個人情報の取り扱い）</dt>
+                            <dd>ご入力いただいた個人情報は、宿泊予約の管理、確認連絡および当ホテルのサービス提供の目的にのみ使用いたします。</dd>
+                            <dd>法令に基づく場合を除き、お客様の同意なく第三者に提供することはありません。</dd>
+                        </div>
+                        <div>
+                            <dt>第3条（キャンセル・変更）</dt>
+                            <dd>宿泊予約のキャンセルおよび変更については、別途定めるキャンセルポリシーに従うものとします。</dd>
+                        </div>
+                        <div>
+                            <dt>第4条（免責事項）</dt>
+                            <dd>天災、交通機関の遅延、その他当ホテルの責に帰さない事由により生じた損害について、当ホテルは責任を負いかねます。</dd>
+                        </div>
+                        <div>
+                            <dt>第5条（規約の変更）</dt>
+                            <dd>本規約の内容は、必要に応じて予告なく変更される場合があります。</dd>
+                        </div>
+                        <div>
+                            <dt>第6条（規約の扱い）</dt>
+                            <dd>尚、前項までの規約はダミーであり、単なるフレーバーテキストに過ぎません。</dd>
+                        </div>
+                    </dl>
+                </div>
+                <div class="resv-form__agree">
+                    <label class="text-small">
+                        利用規約に同意する
+                        <input type="checkbox" name="agree">
+                    </label>
+                </div>
+            </div>
+
+            <button class="resv-form__submit text-subheading" id="resv-form__submit" type="button">予約内容を確定する</button>
+
+        </section>
+
+        <!-- フォーム下の注意書き -->
+        <div class="resv-notes text-caption">
+            <p>チェックイン 15:00〜 / チェックアウト 〜11:00</p>
+            <p>支払い方法：現金・クレジットカード</p>
+            <p>※ 全館禁煙／内容は変更となる場合があります</p>
+        </div>
+
+    </main>
+
+
+
+
+
+
+
+
+
+    <!-- ======================================== -->
+    <!-- フッター -->
+    <!-- ======================================== -->
+    <footer class="footer">
+        <a href="./index.html" class="footer__reservation text-small">トップへ戻る</a>
+        <p class="footer__copy text-caption">© 2026 HOTEL SEASIDE. All Rights Reserved.</p>
+        <a href="#" class="footer__totop" aria-label="ページトップへ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <polyline points="4,16 12,8 20,16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </a>
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,432 @@
+/* ======================================== */
+/* ヒーロー */
+/* ======================================== */
+
+.carousel {
+    overflow: hidden;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+.carousel__track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.8s ease;
+}
+
+.carousel__slide {
+    min-width: 100%;
+    height: 100%;
+}
+
+.carousel__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel__catchcopy {
+    position: absolute;
+    top: 70%;
+    left: 30%;
+    transform: translate(-50%, -50%);
+    color: var(--color-bg);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    filter: drop-shadow(0 2px 20px rgba(0, 0, 0, 0.5));
+    z-index: 1;
+}
+
+.carousel__catchcopy svg {
+    vertical-align: 14px;
+}
+
+.carousel__dots {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.carousel__dot {
+    width: 12px;
+    height: 12px;
+    background-image: url('../images/svg/fv_dot.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.carousel__dot.is-active {
+    width: 16px;
+    height: 16px;
+    background-image: url('../images/svg/fv_dot_is-active.svg');
+}
+
+
+
+/* ======================================== */
+/* セクション共通設定 */
+/* ======================================== */
+.rooms,
+.dinner,
+.sightseeing {
+    padding: 6vw 6vw;
+    position: relative;
+}
+
+/* 四角の共通スタイルと各四角の装飾 */
+.deco {
+    position: absolute;
+    background: rgba(var(--color-secondary-raw), 0.4);
+    z-index: 10;
+}
+
+/* ======================================== */
+/* 客室セクション */
+/* ======================================== */
+.deco--1 {
+    width: 50%;
+    height: 50vw;
+    top: 3vw;
+    left: 0;
+}
+
+.deco--2 {
+    width: 20%;
+    height: 50vw;
+    top: 25vw;
+    right: 6%;
+}
+
+.rooms {
+    margin-top: 4vw;
+}
+
+.room-main {
+    position: relative;
+    z-index: 20;
+}
+
+.room-main__video {
+    width: 50vw;
+    min-width: 340px;
+    margin-top: 4vw;
+    aspect-ratio: 16 / 9;
+}
+
+.room-main__video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.room-main__text {
+    margin-top: 1em;
+    padding-left: 0;
+    font-size: var(--fs-subTobody);
+}
+
+/* 右側2枚の写真エリア */
+.room-sub {
+    position: absolute;
+    top: 30vw;
+    right: 9vw;
+    z-index: 20;
+}
+
+.room-sub__img1 {
+    margin-top: 4vw;
+    width: 28vw;
+    min-width: 200px;
+    aspect-ratio: 4 / 3;
+    margin-left: auto;
+}
+
+.room-sub__img2 {
+    width: 22vw;
+    min-width: 170px;
+    aspect-ratio: 4 / 3;
+    margin-top: 6vw;
+    margin-left: -4vw;
+}
+
+.room-sub__img1 img,
+.room-sub__img2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ======================================== */
+/* 食事セクション */
+/* ======================================== */
+.dinner {
+    margin-top: 20vw;
+}
+
+.deco--3 {
+    width: 40%;
+    height: 40vw;
+    top: 0;
+    left: 0;
+}
+
+.deco--4 {
+    width: 40%;
+    height: 30vw;
+    top: 33vw;
+    right: 0;
+}
+
+.dinner__inner {
+    margin-top: 4vw;
+    padding-inline: 10vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    position: relative;
+    z-index: 20;
+}
+
+.dinner__item {
+    display: flex;
+    align-items: center;
+}
+
+.dinner__img,
+.dinner__img2 {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.dinner__img2 {
+    padding: 2vw 0;
+}
+
+.dinner__img img,
+.dinner__img2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dinner__text {
+    font-size: var(--fs-subTobody);
+}
+
+.dinner__item:nth-child(2) {
+    justify-content: flex-start;
+}
+
+.dinner__item:nth-child(3) {
+    justify-content: flex-end;
+}
+
+/* ======================================== */
+/* 観光セクション */
+/* ======================================== */
+.sightseeing {
+    margin-top: -4vw;
+}
+
+.sightseeing__grid {
+    width: fit-content;
+    margin-inline: auto;
+    margin-top: 4vw;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+}
+
+.deco--5 {
+    width: 50%;
+    aspect-ratio: 1 / 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.sightseeing__item {
+    position: relative;
+    width: 20vw;
+    min-width: 200px;
+    aspect-ratio: 1 / 1;
+    z-index: 30;
+}
+
+.sightseeing__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sightseeing__item p {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 4px 8px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    background: rgba(var(--color-bg-raw), 0.75);
+    color: var(--color-text);
+}
+
+/* ======================================== */
+/* アクセスセクション */
+/* ======================================== */
+.access {
+    padding: 2vw 6vw 6vw;
+}
+
+.access__inner {
+    padding: 4vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4vw;
+}
+
+.map-iframe {
+    flex: 3;
+    aspect-ratio: 3 / 1.25;
+}
+
+.map-iframe iframe {
+    width: 100%;
+    height: 100%;
+    min-width: 420px;
+}
+
+.access__text {
+    flex: 1;
+    min-width: 200px;
+    line-height: 2;
+}
+
+
+
+
+
+
+
+
+/* ======================================== */
+/* スマホ対応 (max-width: 768px) */
+/* ======================================== */
+@media (max-width: 768px) {
+
+    /* ヒーロー */
+    .carousel__catchcopy {
+        left: 50%;
+        top: 65%;
+        transform: translate(-50%, -50%);
+        font-size: 32px;
+        white-space: nowrap;
+    }
+
+    /* 客室 */
+    .deco {
+        display: none;
+    }
+
+    .room-main__video {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .room-sub {
+        position: static;
+        display: flex;
+        gap: 4vw;
+        margin-top: 6vw;
+    }
+
+    .room-sub__img1,
+    .room-sub__img2 {
+        width: 45vw;
+        min-width: unset;
+        margin: 0;
+    }
+
+    /* 食事 */
+    .dinner {
+        margin-top: 8vw;
+    }
+
+    .dinner__inner {
+        grid-template-columns: 1fr;
+        width: fit-content;
+        margin-inline: auto;
+        padding-inline: 0;
+        gap: 6vw;
+    }
+
+    .dinner__item:nth-child(3) {
+        order: 4;
+    }
+
+    .dinner__item:nth-child(4) {
+        order: 3;
+    }
+
+    .dinner__item:nth-child(2),
+    .dinner__item:nth-child(3) {
+        justify-content: flex-start;
+    }
+
+    .dinner__img,
+    .dinner__img2 {
+        width: 72vw;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    /* 観光 */
+    .sightseeing {
+        margin-top: 0;
+    }
+
+    .sightseeing__item {
+        width: 38vw;
+        min-width: unset;
+        font-size: var(--fs-caption);
+    }
+
+    .sightseeing__grid {
+        gap: 2vw;
+    }
+
+    .sightseeing__item p {
+        background: rgba(var(--color-bg-raw), 0.6);
+    }
+
+    /* アクセス */
+    .access {
+        padding-top: 6vw;
+    }
+
+    .access__inner {
+        flex-direction: column;
+        padding-inline: 0;
+    }
+
+    .map-iframe iframe {
+        min-width: unset;
+    }
+
+    .map-iframe {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+    }
+
+    .access__text {
+        min-width: unset;
+    }
+
+}

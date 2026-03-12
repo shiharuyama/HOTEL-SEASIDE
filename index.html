@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOTEL SEASIDE</title>
+    <!-- ノーマライズcss -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/normalize.css@8.0.1/normalize.min.css">
+    <!-- グーグルフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+    <!-- フォントオーサム -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 自前の共通css -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- 自前のメインページcss -->
+    <link rel="stylesheet" href="../css/main.css">
+    <!-- 自前のjs -->
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body>
+    <!-- ======================================== -->
+    <!-- ヒーロー -->
+    <!-- ======================================== -->
+    <div class="carousel">
+        <!-- ======================================== -->
+        <!-- ヘッダー -->
+        <!-- ======================================== -->
+        <header class="header">
+
+            <a href="./index.html">
+                <div class="header__logo">
+                    <!-- svg ロゴ -->
+                    <svg role="img" aria-label="HOTEL SEASIDEのロゴ" xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 25.44 25.44">
+                        <title>HOTEL SEASIDEのロゴ</title>
+                        <g>
+                            <path
+                                d="M24.09.8H1.35c-.3,0-.55.25-.55.55v22.74c0,.3.25.55.55.55h22.72c.31,0,.57-.25.57-.57V1.35c0-.3-.25-.55-.55-.55ZM6.71,23.84l1.75-2.02c1.8-2.07,2.02-5.12.54-7.42l-.65-1.02c-2.05-3.2-1.75-7.43.75-10.3l1.29-1.49h3.19l-2.67,3.07c-1.8,2.07-2.02,5.12-.54,7.42l.65,1.02c2.05,3.2,1.75,7.43-.75,10.3l-.38.44h-3.18Z"
+                                fill="none" />
+                            <path
+                                d="M24.09,0H1.35C.6,0,0,.61,0,1.35v22.74c0,.1,0,.2.03.29.12.57.61,1.01,1.21,1.05.04,0,.07,0,.11,0h22.72c.75,0,1.37-.61,1.37-1.37V1.35c0-.74-.61-1.35-1.35-1.35ZM23.84,23.84H1.6V1.6h22.23v22.24Z"
+                                fill="currentColor" />
+                        </g>
+                        <path
+                            d="M7.7,0l-.7.8-.69.8-2.44,2.8c-1.91,2.2-2.15,5.45-.57,7.9l.65,1.02c1.96,3.05,1.67,7.09-.71,9.82l-.61.7-.7.8-.69.79c-.59-.05-1.08-.48-1.21-1.05l.77-.88.8-.92.43-.49c1.91-2.2,2.15-5.45.57-7.9l-.65-1.02c-.13-.2-.24-.39-.35-.6-.39-.73-.65-1.51-.8-2.31-.19-1-.19-2.03,0-3.03.15-.8.42-1.59.8-2.32.29-.55.64-1.07,1.06-1.56l1.52-1.75.7-.8.7-.8h2.12Z"
+                            fill="currentColor" />
+                        <path
+                            d="M11.02,13.1c2.05,3.2,1.75,7.43-.75,10.3l-.38.44h-3.18l1.75-2.02c1.8-2.07,2.02-5.12.54-7.42l-.65-1.02c-2.05-3.2-1.75-7.43.75-10.3l1.29-1.49h3.19l-2.67,3.07c-1.8,2.07-2.02,5.12-.54,7.42l.65,1.02Z"
+                            fill="var(--color-secondary)" />
+                    </svg>
+                    <h2 class="header__title text-heading">
+                        HOTEL SEASIDE
+                    </h2>
+                </div>
+            </a>
+
+            <button class="header__btn" type="button" aria-label="メニューを開く">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="header__menu">
+                <a href="#rooms" class="menu-item text-heading">客室 <span class="menu-en">ROOMS</span></a>
+                <a href="#dining" class="menu-item text-heading">金沢の味覚 <span class="menu-en">DINING</span></a>
+                <a href="#sightseeing" class="menu-item text-heading">見どころ <span class="menu-en">SIGHTSEEING</span></a>
+                <a href="#access" class="menu-item text-heading">アクセス <span class="menu-en">ACCESS</span></a>
+                <a href="./reservation.html#reservation" class="menu-item text-heading">ご宿泊予約 <span
+                        class="menu-en">RESERVATION</span></a>
+            </nav>
+        </header>
+
+
+        <div class="carousel__track">
+            <div class="carousel__slide"><img src="../images/img/fv1.jpg" alt="ホテルの外観1"></div>
+            <div class="carousel__slide"><img src="../images/img/fv2.jpg" alt="周囲の風景"></div>
+            <div class="carousel__slide"><img src="../images/img/fv3.jpg" alt="ホテルの外観2"></div>
+            <div class="carousel__slide"><img src="../images/img/fv4.jpg" alt="ホテルの受付"></div>
+        </div>
+
+        <h1 class="carousel__catchcopy text-hero">心ほどける
+            <svg width="160" height="3" viewBox="0 0 160 3" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="1.5" y1="1.5" x2="118.5" y2="1.5" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" />
+                <line x1="129.5" y1="1.5" x2="142.5" y2="1.5" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" />
+                <line x1="153.5" y1="1.5" x2="158.5" y2="1.5" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" />
+            </svg><br>
+            海辺のひととき。
+        </h1>
+        <div class="carousel__dots">
+            <button class="carousel__dot is-active" aria-label="1枚目に移動"></button>
+            <button class="carousel__dot" aria-label="2枚目に移動"></button>
+            <button class="carousel__dot" aria-label="3枚目に移動"></button>
+            <button class="carousel__dot" aria-label="4枚目に移動"></button>
+        </div>
+    </div>
+
+
+
+
+
+
+    <!-- ======================================== -->
+    <!-- 部屋セクション -->
+    <!-- ======================================== -->
+    <section class="rooms" id="rooms">
+        <div class="deco deco--1"></div>
+        <div class="deco deco--2"></div>
+
+        <div class="room-main">
+
+            <h1 class="section__text text-heading">
+                客室<span class="text-subheading">ROOMS</span>
+            </h1>
+
+            <div class="room-main__video fadein">
+                <video src="../images/video/video_hotelWindow.mp4" autoplay muted playsinline></video>
+            </div>
+
+            <p class="room-main__text text-subheading fadein">室内から望む、穏やかな海の眺め</p>
+
+
+
+        </div>
+
+
+
+
+        <div class="room-sub">
+
+
+            <div class="room-sub__img1 fadein"><img src="../images/img/hotelroom.jpg" alt="ホテル部屋"></div>
+            <div class="room-sub__img2 fadein"><img src="../images/img/curtain.jpg" alt="カーテン"></div>
+
+
+        </div>
+
+
+    </section>
+
+    <!-- ======================================== -->
+    <!-- 食事セクション -->
+    <!-- ======================================== -->
+    <section class="dinner" id="dining">
+
+        <div class="deco deco--3" fadein></div>
+        <div class="deco deco--4" fadein></div>
+
+        <h1 class="section__text text-heading fadein">
+            金沢の味覚<span class="text-subheading">DINING</span>
+        </h1>
+
+        <div class="dinner__inner fadein">
+            <div class="dinner__item">
+                <div class="dinner__img">
+                    <img src="../images/img/dinner.jpg" alt="料理">
+                </div>
+            </div>
+
+            <div class="dinner__item">
+                <p class="dinner__text text-subheading">
+                    地元金沢の食材を中心に、<br>
+                    季節の味わいを大切にした<br>
+                    和洋折衷の料理
+                </p>
+            </div>
+
+            <div class="dinner__item">
+                <p class="dinner__text text-subheading">
+                    朝食は和洋バイキング形式で、<br>
+                    一日の始まりを豊かに彩ります。
+                </p>
+            </div>
+
+            <div class="dinner__item">
+                <div class="dinner__img2">
+                    <img src="../images/img/breakfast.jpg" alt="朝食">
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <!-- ======================================== -->
+    <!-- 観光セクション -->
+    <!-- ======================================== -->
+    <section class="sightseeing" id="sightseeing">
+
+
+        <h1 class="section__text text-heading">
+            見どころ<span class="text-subheading">SIGHTSEEING</span>
+        </h1>
+
+        <div class="sightseeing__grid">
+            <div class="deco deco--5"></div>
+            <div class="sightseeing__item">
+                <img src="../images/img/kenrokuen.jpg" alt="兼六園">
+                <p class="text-small">兼六園｜雪景色の名園</p>
+            </div>
+            <div class="sightseeing__item">
+                <img src="../images/img/musiam.jpg" alt="美術館">
+                <p class="text-small">美術館｜街に点在する<wbr>文化施設</p>
+            </div>
+            <div class="sightseeing__item">
+                <img src="../images/img/fish.jpg" alt="市場">
+                <p class="text-small">市場｜新鮮な魚介が集まる<wbr>土地の台所</p>
+            </div>
+            <div class="sightseeing__item">
+                <img src="../images/img/gold.jpg" alt="金箔">
+                <p class="text-small">金箔｜金沢の伝統工芸</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================== -->
+    <!-- アクセスセクション -->
+    <!-- ======================================== -->
+    <section class="access" id="access">
+
+
+        <h1 class="section__text text-heading">
+            アクセス<span class="text-subheading">ACCESS</span>
+        </h1>
+
+        <div class="access__inner">
+            <div class="map-iframe">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d36231.85528016762!2d136.61473330892468!3d36.61497987730164!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzbCsDM3JzIyLjIiTiAxMzbCsDM2JzU0LjIiRQ!5e0!3m2!1sja!2sjp!4v1772266989996!5m2!1sja!2sjp"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="access__text text-small">
+                〒920-0226<br>
+                石川県金沢市粟崎町7丁目<br>
+                TEL：076-XXX-XXXX<br>
+                金沢駅より車で約15分<br>
+                無料送迎バスあり（要予約）
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================== -->
+    <!-- フッター -->
+    <!-- ======================================== -->
+    <footer class="footer">
+        <a href="./reservation.html" class="footer__reservation text-small">ご予約はこちら</a>
+        <p class="footer__copy text-caption">© 2026 HOTEL SEASIDE. All Rights Reserved.</p>
+        <a href="#" class="footer__totop" aria-label="ページトップへ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <polyline points="4,16 12,8 20,16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </a>
+    </footer>
+
+</body>

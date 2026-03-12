@@ -1,0 +1,382 @@
+/* ========================================
+   ドロワー
+======================================== */
+.drawer {
+  position: fixed;
+  top: 20vh;
+  right: 0;
+  width: 280px;
+  padding: 40px 0 20px;
+  border-radius: 1px;
+  background: var(--color-primary);
+
+  /* 初期状態：画面外（右側）に隠す */
+  transform: translateX(75%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 開いた状態 */
+.drawer.is-open {
+  transform: translateX(0);
+}
+
+/* ========================================
+   トグルボタン（くの字SVG）
+======================================== */
+.drawer-toggle {
+  position: absolute;
+  top: 50%;
+  left: 35px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 252px;
+}
+
+/* 開いているときはSVGを反転（くの字を逆に） */
+.drawer.is-open .chevron-icon {
+  transform: scaleX(-1);
+}
+
+.chevron-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   メニュー
+======================================== */
+.resv-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-left: 35px;
+  color: var(--color-bg);
+}
+
+/* 各項目 */
+.resv-menu a {
+  padding-bottom: 20px;
+  text-decoration: none;
+  color: var(--color-bg);
+  font-size: 14px;
+}
+
+/* 縦線（最後以外） */
+.resv-menu a:not(:last-child)::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 20px;
+  background: var(--color-bg);
+  margin: 20px auto 0;
+}
+
+
+
+
+/* ======================================== */
+/* 予約ページ全体 */
+/* ======================================== */
+.reservation {
+    padding-top: 150px;
+    padding-bottom: 20px;
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.reservation .section__text {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+    margin-bottom: 40px;
+}
+
+/* ======================================== */
+/* 空室検索 */
+/* ======================================== */
+.availability {
+    border: 2px solid var(--color-primary);
+    padding: 16px 0 0;
+    margin-bottom: 60px;
+    border-radius: 1px;
+
+}
+
+.availability__inner {
+    padding: 0 64px;
+}
+
+.availability__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-textbox);
+}
+
+.availability__row:last-child {
+    border-bottom: none;
+}
+
+.availability__label {
+    color: var(--color-text);
+}
+
+.availability__input,
+.availability__select {
+    color: var(--color-primary);
+    font-size: var(--fs-small);
+    cursor: pointer;
+    text-align: right;
+}
+
+.availability__guests {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.availability__btn {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 32px;
+    background: var(--color-secondary);
+    color: var(--color-text);
+    border-radius: 4px;
+}
+
+.availability__btn:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+}
+
+/* ======================================== */
+/* プラン選択 */
+/* ======================================== */
+.plans {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.plan__card {
+    background: rgba(var(--color-secondary-raw), 0.15);
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.plan__title {
+    margin-bottom: 8px;
+}
+
+.plan__text {
+    margin-bottom: 4px;
+}
+
+.plan__note {
+    color: var(--color-text);
+    opacity: 0.6;
+}
+
+.plan__btn {
+    flex-shrink: 0;
+    padding: 8px 20px;
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.plan__btn:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+}
+
+/* ======================================== */
+/* 予約フォーム */
+/* ======================================== */
+.resv-form {
+    margin-bottom: 40px;
+}
+
+.resv-form h2 {
+    padding: 20px 0;
+}
+
+.resv-form__inner {
+    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.resv-form__field {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resv-form__field:nth-child(5) {
+    width: 17%;
+}
+
+.resv-form__field:last-child {
+    width: 100%;
+}
+
+.resv-form__label {
+    color: var(--color-text);
+}
+
+.resv-form__input,
+.resv-form__select,
+.resv-form__textarea {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--color-textbox);
+    font-size: var(--fs-small);
+    color: var(--color-text);
+    border-radius: 2px;
+}
+
+.resv-form__select {
+    cursor: pointer;
+}
+
+.resv-form__textarea {
+    resize: vertical;
+}
+
+/* 利用規約 */
+.resv-form__terms {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resv-form__terms-box {
+    height: 160px;
+    overflow-y: scroll;
+    background: var(--color-textbox);
+    padding: 12px 14px;
+    border-radius: 2px;
+}
+
+.resv-form__terms-box dl {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.resv-form__terms-box dt {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.resv-form__agree {
+    display: flex;
+    justify-content: center;
+}
+
+.resv-form__agree label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* 確定ボタン */
+.resv-form__submit {
+    display: block;
+    width: 50%;
+    margin: 48px auto 0;
+    padding: 16px;
+    background: var(--color-secondary);
+    color: var(--color-text);
+    font-family: inherit;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+}
+
+.resv-form__submit:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+}
+
+/* ======================================== */
+/* 注意書き */
+/* ======================================== */
+.resv-notes {
+    text-align: center;
+    color: var(--color-text);
+    opacity: 0.6;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+
+
+
+/* ======================================== */
+/* スマホ対応 */
+/* ======================================== */
+@media (max-width: 1000px) {
+    .drawer {
+        display: none;
+    }
+}
+
+@media (max-width: 550px) {
+
+  /* 全体余白 */
+  .reservation {
+    padding-top: 100px;
+    padding-inline: 20px;
+  }
+
+  /* 空室検索 */
+  .availability__inner {
+    padding: 0 20px;
+  }
+
+  /* プランカード */
+  .plan__card {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+    .plan__info {
+    align-self: flex-start;
+  }
+
+  .plan__btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* 予約フォーム */
+  .resv-form__field,
+  .resv-form__field:nth-child(5) {
+    width: 100%;
+  }
+
+  .resv-form__submit {
+    width: 100%;
+  }
+
+}

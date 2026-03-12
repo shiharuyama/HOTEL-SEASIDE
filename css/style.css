@@ -1,0 +1,444 @@
+/* 全体のリセット。ノーマライズcss想定*/
+html {
+    box-sizing: border-box;
+}
+
+*,
+::before,
+::after {
+    box-sizing: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+li,
+dl,
+dt,
+dd {
+    margin: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+input,
+select,
+textarea {
+    border: none;
+    outline: none;
+    background: none;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 本体で共通の設定 */
+:root {
+    /* フォントサイズの定義 */
+    --fs-hero: 48px;
+    --fs-heading: 32px;
+    --fs-subheading: 22px;
+    --fs-body: 16px;
+    --fs-small: 14px;
+    --fs-caption: 12px;
+    /* テキスト縮むとき用 */
+    --fs-headTosub: clamp(var(--fs-subheading), 2vw, var(--fs-heading));
+    --fs-subTobody: clamp(var(--fs-body), 1.375vw, var(--fs-subheading));
+
+    /* 使用カラーの定義 */
+    --color-primary-raw: 42, 58, 148;
+    --color-secondary-raw: 144, 211, 245;
+    --color-bg-raw: 255, 255, 255;
+    --color-text-raw: 0, 0, 0;
+    --color-textbox-raw: 217, 217, 217;
+    --color-primary: rgb(42, 58, 148);
+    --color-secondary: rgb(144, 211, 245);
+    --color-bg: rgb(255, 255, 255);
+    --color-text: rgb(0, 0, 0);
+    --color-textbox: rgb(217, 217, 217);
+}
+
+/* ベース系の設定 */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    font-weight: 400;
+    font-family: "Noto Sans JP", sans-serif;
+    line-break: strict;
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+a {
+    display: block;
+    cursor: pointer;
+}
+
+a:not(:focus-visible) {
+    outline: none;
+}
+
+/* リンク先にヘッダー80px分ずらして飛べるように */
+[id] {
+    scroll-margin-top: 80px;
+}
+
+/* タイポグラフィ */
+.text-hero {
+    font-size: var(--fs-hero);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+}
+
+.text-heading {
+    font-size: var(--fs-heading);
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.text-subheading {
+    font-size: var(--fs-subheading);
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+/* .text-body分はベース系で設定済み */
+
+.text-small {
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+}
+
+.text-caption {
+    font-size: var(--fs-caption);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    font-weight: 400;
+}
+
+/* ======================================== */
+/* 考え方の設定 */
+/* style.cssに共通の設定と、ヘッダーフッターの装飾を置いている。 */
+/* z-indexの数値は今回、背景を10から/コンテンツを20からにしている */
+/* 色は二種類を定義。rowが数値のみ */
+/* フォントはクラスで設定してhtmlに直で置く。フォントサイズだけ別に定義して、調整用に使う */
+
+/* オブジェクトはセクションごとにposition:relativeして、その中でabusolute配置。
+vwでtopをずらしている構成。widthもvwでかつmin-widthで可読性の確保。 */
+/* ======================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ======================================== */
+/* コンポーネント */
+/* ======================================== */
+/* セクションタイトル */
+.section__text {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 4px;
+    color: var(--color-text);
+    font-size: var(--fs-headTosub);
+    z-index: 30;
+}
+
+.section__text span {
+    margin-left: 0.5em;
+    font-size: var(--fs-subTobody);
+}
+
+.section__text::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+}
+
+.section__text::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(100% + 8px);
+    width: 8px;
+    height: 3px;
+}
+
+.section__text::before,
+.section__text::after {
+    background: var(--color-primary);
+}
+
+/* フェードアップアニメーション */
+.fadein {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.4s ease, transform 1.6s ease;
+}
+
+.fadein.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+/* ======================================== */
+/* PC設定 */
+/* ヘッダー */
+/* ======================================== */
+.header {
+    width: 100%;
+    height: 80px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: transparent;
+    z-index: 100;
+}
+
+.header.is-scrolled {
+    background-color: rgba(var(--color-bg-raw), 0.4);
+}
+
+/* 今回ロゴはアイコンとホテル名 */
+.header__logo {
+    position: relative;
+    padding-left: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--color-primary);
+    z-index: 20;
+}
+
+.header__logo svg {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+/* ハンバーガーボタン */
+.header__btn {
+    width: 28px;
+    height: 28px;
+    position: relative;
+    top: 0;
+    right: 0;
+    padding-right: calc(28px + 40px);
+    border: none;
+    background: none;
+    cursor: pointer;
+    z-index: 30;
+}
+
+.header__btn span {
+    position: absolute;
+    left: 0;
+    width: 28px;
+    height: 4px;
+    background: var(--color-primary);
+    transition: transform 1.8s ease, background-color 1.8s ease, opacity 1.8s ease;
+}
+
+.header__btn span:nth-child(1),
+.header__btn span:nth-child(2) {
+    top: 0;
+}
+
+.header__btn span:nth-child(3) {
+    top: 12px;
+}
+
+.header__btn span:nth-child(4),
+.header__btn span:nth-child(5) {
+    bottom: 0;
+}
+
+.header__btn.is-active span:nth-child(1),
+.header__btn.is-active span:nth-child(5) {
+    background: var(--color-secondary);
+}
+
+.header__btn.is-active span:nth-child(2) {
+    max-height: 4px;
+    transform-origin: left top;
+    transform: translateX(4px) rotate(90deg);
+    background: var(--color-secondary);
+}
+
+.header__btn.is-active span:nth-child(3) {
+    opacity: 0;
+}
+
+.header__btn.is-active span:nth-child(4) {
+    max-height: 4px;
+    transform-origin: right bottom;
+    transform: translateX(-4px) rotate(90deg);
+    background: var(--color-secondary);
+}
+
+/* メニューオーバーレイ */
+.header__menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--color-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.header__menu.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.header__menu .menu-item {
+    color: var(--color-bg);
+}
+
+.menu-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 22px;
+    position: relative;
+    padding-bottom: 5px;
+    color: var(--color-bg);
+}
+
+/* 英語テキスト */
+.menu-en {
+    font-size: var(--fs-body);
+    font-weight: 400;
+}
+
+/* 1本目（テキスト下） */
+.menu-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-bg);
+}
+
+/* 2本目（右側の線） */
+.menu-item::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(100% + 8px);
+    width: 8px;
+    height: 3px;
+    background-color: var(--color-bg);
+}
+
+/* ======================================== */
+/* PC設定 */
+/* フッター */
+/* ======================================== */
+.footer {
+    height: 200px;
+    background: rgba(var(--color-primary-raw), 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+}
+
+.footer__reservation {
+    color: var(--color-text);
+}
+
+.footer__copy {
+    color: var(--color-text);
+}
+
+.footer__totop {
+    position: absolute;
+    right: 40px;
+    bottom: 50%;
+    transform: translateY(50%);
+    color: var(--color-primary);
+}
+
+@media (max-width: 550px) {
+
+    /* フッター調整 */
+    .footer__totop {
+        bottom: 70%;
+    }
+}
